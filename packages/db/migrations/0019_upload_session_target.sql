@@ -1,0 +1,2 @@
+ALTER TABLE "files"."upload_sessions" ADD COLUMN "target" text DEFAULT 'files' NOT NULL;--> statement-breakpoint
+ALTER TABLE "files"."upload_sessions" ADD COLUMN "file_modified_at" timestamp with time zone;

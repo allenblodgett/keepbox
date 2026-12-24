@@ -1,0 +1,1 @@
+ALTER TABLE "admin"."instance" ADD COLUMN "oauth_dynamic_registration" boolean DEFAULT true NOT NULL;

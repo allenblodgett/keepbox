@@ -1,0 +1,208 @@
+# Keepbox iOS apps (CLOUD-57). Generate the Xcode project with `xcodegen` (it isn't committed).
+name: Keepbox
+options:
+  bundleIdPrefix: com.allenjblodgett.keepbox # placeholder until the product is named
+  deploymentTarget:
+    iOS: '26.0'
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: '1.0'
+    # Bump for every upload to App Store Connect.
+    CURRENT_PROJECT_VERSION: '17'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: VRUDVPH2YU
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  KeepboxCore:
+    path: Packages/KeepboxCore
+targets:
+  KeepboxFiles:
+    type: application
+    platform: iOS
+    sources:
+      - KeepboxFiles
+      - Shared
+      - SharedUI
+    dependencies:
+      - package: KeepboxCore
+      - target: KeepboxFilesProvider
+        embed: true
+    entitlements:
+      path: KeepboxFiles/KeepboxFiles.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxFiles/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox Files
+        CFBundleURLTypes:
+          - CFBundleURLName: com.allenjblodgett.keepbox.files
+            CFBundleURLSchemes: [com.allenjblodgett.keepbox.files]
+        NSAppTransportSecurity:
+          # Plain http only to this device's network (a home server, local development).
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Keepbox Files connects to Keepbox servers on your local network.
+        # AirPlay video keeps playing with the app in the background.
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          [
+            UIInterfaceOrientationPortrait,
+            UIInterfaceOrientationLandscapeLeft,
+            UIInterfaceOrientationLandscapeRight,
+          ]
+        UISupportedInterfaceOrientations~ipad:
+          [
+            UIInterfaceOrientationPortrait,
+            UIInterfaceOrientationPortraitUpsideDown,
+            UIInterfaceOrientationLandscapeLeft,
+            UIInterfaceOrientationLandscapeRight,
+          ]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.files
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: '1,2'
+  # The standalone Photos app (CLOUD-60): browsing and camera roll backup.
+  KeepboxPhotos:
+    type: application
+    platform: iOS
+    sources:
+      - KeepboxPhotos
+      - Shared
+      - SharedUI
+    dependencies:
+      - package: KeepboxCore
+    entitlements:
+      path: KeepboxPhotos/KeepboxPhotos.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxPhotos/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox Photos
+        CFBundleURLTypes:
+          - CFBundleURLName: com.allenjblodgett.keepbox.photos
+            CFBundleURLSchemes: [com.allenjblodgett.keepbox.photos]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Keepbox Photos connects to Keepbox servers on your local network.
+        NSPhotoLibraryUsageDescription: Keepbox Photos backs up your photos and videos to your own Keepbox server.
+        BGTaskSchedulerPermittedIdentifiers: [com.allenjblodgett.keepbox.photos.backup]
+        # audio: AirPlay video keeps playing with the app in the background.
+        UIBackgroundModes: [processing, fetch, audio]
+        UILaunchScreen: {}
+        # iPad multitasking needs every orientation listed (App Store validation).
+        UISupportedInterfaceOrientations:
+          [
+            UIInterfaceOrientationPortrait,
+            UIInterfaceOrientationLandscapeLeft,
+            UIInterfaceOrientationLandscapeRight,
+          ]
+        UISupportedInterfaceOrientations~ipad:
+          [
+            UIInterfaceOrientationPortrait,
+            UIInterfaceOrientationPortraitUpsideDown,
+            UIInterfaceOrientationLandscapeLeft,
+            UIInterfaceOrientationLandscapeRight,
+          ]
+        UIApplicationSupportsIndirectInputEvents: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.photos
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: '1,2'
+  KeepboxPhotosUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - KeepboxPhotosUITests
+      - UITestsShared
+    dependencies:
+      - target: KeepboxPhotos
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.photos.uitests
+        TEST_TARGET_NAME: KeepboxPhotos
+        GENERATE_INFOPLIST_FILE: YES
+  # Keepbox in Apple's Files app (CLOUD-61).
+  KeepboxFilesProvider:
+    type: app-extension
+    platform: iOS
+    sources:
+      - KeepboxFilesProvider
+      - Shared
+    dependencies:
+      - package: KeepboxCore
+    entitlements:
+      path: KeepboxFilesProvider/KeepboxFilesProvider.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxFilesProvider/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox Files
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.fileprovider-nonui
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FileProviderExtension
+          NSExtensionFileProviderSupportsEnumeration: true
+          NSExtensionFileProviderDocumentGroup: group.com.allenjblodgett.keepbox
+          # In the Files app's menu for folders, photos and videos (CLOUD-26).
+          NSExtensionFileProviderActions:
+            - NSExtensionFileProviderActionIdentifier: com.allenjblodgett.keepbox.files.add-to-photos
+              NSExtensionFileProviderActionName: Add to Keepbox Photos
+              NSExtensionFileProviderActionActivationRule: SUBQUERY ( fileproviderItems, $fileproviderItem, $fileproviderItem.userInfo.photos == YES ).@count > 0
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.files.provider
+  KeepboxFilesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - KeepboxFilesUITests
+      - UITestsShared
+    dependencies:
+      - target: KeepboxFiles
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.files.uitests
+        TEST_TARGET_NAME: KeepboxFiles
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  KeepboxPhotos:
+    build:
+      targets:
+        KeepboxPhotos: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KeepboxPhotosUITests
+  KeepboxFiles:
+    build:
+      targets:
+        KeepboxFiles: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KeepboxFilesUITests

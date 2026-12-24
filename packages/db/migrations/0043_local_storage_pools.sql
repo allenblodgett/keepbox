@@ -1,0 +1,2 @@
+ALTER TABLE "storage"."pools" DROP CONSTRAINT "pools_credentials_kind";--> statement-breakpoint
+ALTER TABLE "storage"."pools" ADD CONSTRAINT "pools_credentials_kind" CHECK (("storage"."pools"."provider" in ('builtin', 'local')) = ("storage"."pools"."credentials" is null));

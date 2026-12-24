@@ -1,0 +1,19 @@
+# What deploy/docker/Dockerfile doesn't need from the repository.
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/*.tsbuildinfo
+.git
+.env
+.env.*
+data
+models
+apps/ios
+apps/macos
+apps/android
+apps/windows
+docs
+deploy/docker/.env
+deploy/docker/data

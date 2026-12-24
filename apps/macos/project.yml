@@ -1,0 +1,161 @@
+# Keepbox for Mac (ADR-0042): a menu bar app with a window to manage accounts and
+# sync targets. Generate the Xcode project with `xcodegen` (it isn't committed).
+name: KeepboxDesktop
+options:
+  bundleIdPrefix: com.allenjblodgett.keepbox
+  deploymentTarget:
+    macOS: '26.0'
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: '0.1'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: VRUDVPH2YU
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  KeepboxCore:
+    path: ../ios/Packages/KeepboxCore
+  KeepboxSync:
+    path: Packages/KeepboxSync
+targets:
+  KeepboxDesktop:
+    type: application
+    platform: macOS
+    sources:
+      - KeepboxDesktop
+    dependencies:
+      - package: KeepboxCore
+      - package: KeepboxSync
+      - target: KeepboxDesktopProvider
+        embed: true
+      # Badges: in a helper app of their own (Finder turns off a Finder Sync
+      # extension whose app also has a File Provider).
+      - target: KeepboxBadges
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Library/Helpers
+    entitlements:
+      path: KeepboxDesktop/KeepboxDesktop.entitlements
+      properties:
+        # Shared with the File Provider extension: accounts, sync targets, tokens.
+        com.apple.security.application-groups: [VRUDVPH2YU.com.allenjblodgett.keepbox]
+        keychain-access-groups: [VRUDVPH2YU.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxDesktop/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox
+        CFBundleName: Keepbox
+        # A menu bar app: no Dock icon until its window is open.
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSAppTransportSecurity:
+          # Plain http only to this Mac's network (a home server, local development).
+          NSAllowsLocalNetworking: true
+        NSHumanReadableCopyright: Keepbox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.desktop
+        PRODUCT_NAME: Keepbox
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  # On-demand sync: each on-demand target is a location in Finder's sidebar (ADR-0042).
+  KeepboxDesktopProvider:
+    type: app-extension
+    platform: macOS
+    sources:
+      - KeepboxDesktopProvider
+      - path: KeepboxDesktop/Storage.swift
+      - path: KeepboxDesktop/SyncTargets.swift
+      - path: KeepboxDesktop/Transfers.swift
+    dependencies:
+      - package: KeepboxCore
+    entitlements:
+      path: KeepboxDesktopProvider/KeepboxDesktopProvider.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: [VRUDVPH2YU.com.allenjblodgett.keepbox]
+        keychain-access-groups: [VRUDVPH2YU.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxDesktopProvider/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox
+        # Finder's sidebar shows this symbol (in the extension's asset catalog) for each location.
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleSymbolName: keepbox
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.fileprovider-nonui
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FileProviderExtension
+          NSExtensionFileProviderSupportsEnumeration: true
+          NSExtensionFileProviderDocumentGroup: VRUDVPH2YU.com.allenjblodgett.keepbox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.desktop.provider
+  # Carries only the Finder Sync extension, inside Keepbox.app (Contents/Library/Helpers).
+  KeepboxBadges:
+    type: application
+    platform: macOS
+    sources:
+      - KeepboxBadges
+    dependencies:
+      - target: KeepboxFinderSync
+        embed: true
+    info:
+      path: KeepboxBadges/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox Badges
+        CFBundleName: Keepbox Badges
+        LSUIElement: true
+        LSBackgroundOnly: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.desktop.badges
+        PRODUCT_NAME: Keepbox Badges
+        # Ships only inside Keepbox.app, never on its own in an archive.
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  # Badges on files in folders synced by Keepbox's own engine (ADR-0042).
+  KeepboxFinderSync:
+    type: app-extension
+    platform: macOS
+    sources:
+      - KeepboxFinderSync
+      - path: KeepboxDesktop/Storage.swift
+      - path: KeepboxDesktop/SyncStatus.swift
+    dependencies:
+      - package: KeepboxCore
+    entitlements:
+      path: KeepboxFinderSync/KeepboxFinderSync.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [VRUDVPH2YU.com.allenjblodgett.keepbox]
+    info:
+      path: KeepboxFinderSync/Info.plist
+      properties:
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleDisplayName: Keepbox Badges
+        LSUIElement: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.FinderSync
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FinderSync
+          NSExtensionAttributes: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allenjblodgett.keepbox.desktop.badges.findersync

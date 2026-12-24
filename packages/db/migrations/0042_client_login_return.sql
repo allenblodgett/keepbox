@@ -1,0 +1,1 @@
+ALTER TABLE "identity"."client_logins" ADD COLUMN "return_url" text;

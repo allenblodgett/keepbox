@@ -1,0 +1,1 @@
+ALTER TABLE "identity"."sso_providers" ADD COLUMN "select_account" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,44 @@
+{
+  "name": "@keepbox/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts",
+    "start": "node src/main.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "api:snapshot": "UPDATE_API_SNAPSHOT=1 vitest run src/api-compat.test.ts"
+  },
+  "dependencies": {
+    "@keepbox/authz": "workspace:*",
+    "@keepbox/config": "workspace:*",
+    "@keepbox/contracts": "workspace:*",
+    "@keepbox/db": "workspace:*",
+    "@keepbox/directory": "workspace:*",
+    "@keepbox/files": "workspace:*",
+    "@keepbox/logger": "workspace:*",
+    "@keepbox/mail": "workspace:*",
+    "@keepbox/media": "workspace:*",
+    "@keepbox/notifications": "workspace:*",
+    "@keepbox/queue": "workspace:*",
+    "@keepbox/storage": "workspace:*",
+    "@keepbox/webhooks": "workspace:*",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/rate-limit": "11.2.2",
+    "@fastify/swagger": "9.9.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.8",
+    "fastify-type-provider-zod": "7.0.0",
+    "openid-client": "6.8.8",
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*",
+    "ldapts": "9.2.0"
+  }
+}

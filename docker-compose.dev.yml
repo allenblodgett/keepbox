@@ -1,0 +1,85 @@
+# Backing services for local development (ADR-0011). Apps run on the host with `pnpm dev`.
+name: cloud-dev
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    # The image's POSTGRES_USER is a superuser, so it is used for administration
+    # only. The app connects as the non-superuser `cloud` role from the init script.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/10-cloud.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cloud -d cloud']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - valkey:/data
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The bundled office server (CLOUD-28, ADR-0025): Collabora CODE. Keepbox
+  # connects it at start-up from OFFICE_URL / OFFICE_WOPI_URL (see .env.example).
+  # It calls Keepbox's API on the host, so aliasgroup1 is that address as seen
+  # from the container (Colima: http://host.lima.internal:4000).
+  office:
+    image: collabora/code:latest
+    ports:
+      - '127.0.0.1:9980:9980'
+    environment:
+      aliasgroup1: ${OFFICE_WOPI_URL:-http://host.docker.internal:4000}
+      extra_params: >-
+        --o:ssl.enable=false --o:ssl.termination=false
+        --o:net.frame_ancestors=localhost:3000
+        --o:welcome.enable=false --o:home_mode.enable=true
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+  # A development identity provider for single sign-on (CLOUD-15): Keycloak
+  # with a test realm (dev/keycloak). Optional: `--profile sso`.
+  keycloak:
+    profiles: ['sso']
+    image: quay.io/keycloak/keycloak:26.8.1
+    command: ['start-dev', '--import-realm']
+    ports:
+      - '127.0.0.1:8080:8080'
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-change-me-dev-only}
+    volumes:
+      - ./dev/keycloak/cloud-realm.json:/opt/keycloak/data/import/cloud-realm.json:ro
+      - ./dev/keycloak/corp-saml-realm.json:/opt/keycloak/data/import/corp-saml-realm.json:ro
+
+  # A development LDAP directory (CLOUD-16): OpenLDAP with test people and
+  # nested groups (dev/openldap). Optional: `--profile ldap`.
+  openldap:
+    profiles: ['ldap']
+    image: bitnamilegacy/openldap:2.6.10-debian-12-r4
+    ports:
+      - '127.0.0.1:1389:1389'
+    environment:
+      LDAP_ROOT: dc=cloud,dc=test
+      LDAP_ADMIN_USERNAME: admin
+      LDAP_ADMIN_PASSWORD: admin-test-password
+      LDAP_SKIP_DEFAULT_TREE: 'yes'
+      LDAP_CUSTOM_LDIF_DIR: /ldifs
+    volumes:
+      - ./dev/openldap/cloud.ldif:/ldifs/cloud.ldif:ro
+
+volumes:
+  postgres:
+  valkey:

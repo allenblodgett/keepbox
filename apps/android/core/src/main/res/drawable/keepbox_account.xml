@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Keepbox mark, for the account in Settings. Drawn by docs/brand/make-icons.mjs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#0D9488" android:pathData="M18.942,29.59 L78.954,19.008 A3.906,3.906 0 0,1 83.479,22.177 L84.293,26.793 A3.906,3.906 0 0,1 81.124,31.318 L21.113,41.9 A3.906,3.906 0 0,1 16.587,38.731 L15.773,34.115 A3.906,3.906 0 0,1 18.942,29.59 Z M26.641,47.266 L76.641,47.266 A4.688,4.688 0 0,1 81.328,51.953 L81.328,76.953 A4.688,4.688 0 0,1 76.641,81.641 L26.641,81.641 A4.688,4.688 0 0,1 21.953,76.953 L21.953,51.953 A4.688,4.688 0 0,1 26.641,47.266 Z" />
+</vector>

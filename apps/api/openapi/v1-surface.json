@@ -1,0 +1,3010 @@
+{
+  "DELETE /api/v1/access/grants/{grantId}": {
+    "params": ["grantId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/admin/directories/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/extensions/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/mail": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/oauth/clients/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/office": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/service-accounts/{id}/tokens/{tokenId}": {
+    "params": ["id!", "tokenId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/sso/providers/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/storage/pools/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/users/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/users/{id}/directory-accounts/{accountId}": {
+    "params": ["accountId!", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/admin/users/{id}/identities/{identityId}": {
+    "params": ["id!", "identityId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "DELETE /api/v1/auth/directory-accounts/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/auth/identities/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/auth/mfa": {
+    "params": [],
+    "body": ["password!"],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/auth/oauth/grants/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/auth/sessions/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/auth/tokens/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "DELETE /api/v1/comments/{commentId}": {
+    "params": ["commentId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "comments:write"
+  },
+  "DELETE /api/v1/files/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "DELETE /api/v1/groups/{groupId}": {
+    "params": ["groupId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/groups/{groupId}/members/{userId}": {
+    "params": ["groupId!", "userId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/media/albums/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "DELETE /api/v1/media/assets/{id}/favorite": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "DELETE /api/v1/media/collections/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "DELETE /api/v1/notifications/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "notifications"
+  },
+  "DELETE /api/v1/pages/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "DELETE /api/v1/sharing/links/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/spaces/{spaceId}": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/spaces/{spaceId}/members/{principalId}": {
+    "params": ["principalId!", "spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "DELETE /api/v1/uploads/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "DELETE /api/v1/webhooks/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "webhooks"
+  },
+  "GET /api/v1/access/{type}/{id}": {
+    "params": ["id!", "type!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/activity": {
+    "params": ["before", "kind", "limit", "pages", "who"],
+    "body": [],
+    "response": [
+      "items",
+      "items[].action",
+      "items[].action=commented",
+      "items[].action=created",
+      "items[].action=deleted",
+      "items[].action=link_created",
+      "items[].action=moved",
+      "items[].action=renamed",
+      "items[].action=restored",
+      "items[].action=shared",
+      "items[].action=trashed",
+      "items[].action=unshared",
+      "items[].action=updated",
+      "items[].actor",
+      "items[].actor.id",
+      "items[].actor.kind",
+      "items[].actor.kind=link",
+      "items[].actor.kind=system",
+      "items[].actor.kind=user",
+      "items[].actor.name",
+      "items[].actor.you",
+      "items[].at",
+      "items[].count",
+      "items[].data",
+      "items[].id",
+      "items[].item",
+      "items[].item.available",
+      "items[].item.id",
+      "items[].item.kind",
+      "items[].item.kind=file",
+      "items[].item.kind=folder",
+      "items[].item.kind=page",
+      "items[].item.name",
+      "items[].parent",
+      "items[].parent.id",
+      "items[].parent.name",
+      "nextCursor"
+    ],
+    "tokenScope": "activity:read"
+  },
+  "GET /api/v1/activity/files/{id}": {
+    "params": ["before", "id!", "kind", "limit", "pages", "who"],
+    "body": [],
+    "response": [
+      "items",
+      "items[].action",
+      "items[].action=commented",
+      "items[].action=created",
+      "items[].action=deleted",
+      "items[].action=link_created",
+      "items[].action=moved",
+      "items[].action=renamed",
+      "items[].action=restored",
+      "items[].action=shared",
+      "items[].action=trashed",
+      "items[].action=unshared",
+      "items[].action=updated",
+      "items[].actor",
+      "items[].actor.id",
+      "items[].actor.kind",
+      "items[].actor.kind=link",
+      "items[].actor.kind=system",
+      "items[].actor.kind=user",
+      "items[].actor.name",
+      "items[].actor.you",
+      "items[].at",
+      "items[].count",
+      "items[].data",
+      "items[].id",
+      "items[].item",
+      "items[].item.available",
+      "items[].item.id",
+      "items[].item.kind",
+      "items[].item.kind=file",
+      "items[].item.kind=folder",
+      "items[].item.kind=page",
+      "items[].item.name",
+      "items[].parent",
+      "items[].parent.id",
+      "items[].parent.name",
+      "nextCursor"
+    ],
+    "tokenScope": "activity:read"
+  },
+  "GET /api/v1/admin/audit": {
+    "params": ["actor", "before", "category", "limit", "resourceId"],
+    "body": [],
+    "response": [
+      "[].action",
+      "[].actor",
+      "[].actor.id",
+      "[].actor.name",
+      "[].actor.type",
+      "[].actor.type=link",
+      "[].actor.type=user",
+      "[].at",
+      "[].details",
+      "[].id",
+      "[].ip",
+      "[].resourceId",
+      "[].resourceName",
+      "[].resourceType",
+      "[].subjectName"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/directories": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].adminGroup",
+      "[].autoCreate",
+      "[].bindDn",
+      "[].caCert",
+      "[].deprovision",
+      "[].deprovision=disable",
+      "[].deprovision=none",
+      "[].emailAttribute",
+      "[].enabled",
+      "[].groupBaseDn",
+      "[].groupFilter",
+      "[].groupMemberAttribute",
+      "[].groupNameAttribute",
+      "[].groupSync",
+      "[].groupSync=create",
+      "[].groupSync=existing",
+      "[].groupSync=off",
+      "[].id",
+      "[].idAttribute",
+      "[].lastSyncAt",
+      "[].lastSyncError",
+      "[].lastSyncResult",
+      "[].linkByEmail",
+      "[].loginAttribute",
+      "[].name",
+      "[].nameAttribute",
+      "[].startTls",
+      "[].syncIntervalMinutes",
+      "[].url",
+      "[].userBaseDn",
+      "[].userFilter"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/extensions": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].contributions",
+      "[].contributions[].appliesTo",
+      "[].contributions[].appliesTo=both",
+      "[].contributions[].appliesTo=files",
+      "[].contributions[].appliesTo=folders",
+      "[].contributions[].extensionId",
+      "[].contributions[].extensionName",
+      "[].contributions[].extensions",
+      "[].contributions[].id",
+      "[].contributions[].kind",
+      "[].contributions[].kind=fileHandler",
+      "[].contributions[].kind=itemAction",
+      "[].contributions[].kind=sidebarPanel",
+      "[].contributions[].mimeTypes",
+      "[].contributions[].multiple",
+      "[].contributions[].origin",
+      "[].contributions[].title",
+      "[].contributions[].url",
+      "[].createdAt",
+      "[].enabled",
+      "[].extensionId",
+      "[].id",
+      "[].manifest",
+      "[].manifest.description",
+      "[].manifest.id",
+      "[].manifest.name",
+      "[].manifest.publisher",
+      "[].manifest.publisher.name",
+      "[].manifest.publisher.url",
+      "[].manifest.scopes",
+      "[].manifest.version",
+      "[].manifestUrl",
+      "[].origin",
+      "[].version"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/faces": {
+    "params": [],
+    "body": [],
+    "response": ["enabled"],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/mail": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/oauth/clients": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].activeGrants",
+      "[].clientId",
+      "[].clientUri",
+      "[].confidential",
+      "[].createdAt",
+      "[].disabled",
+      "[].id",
+      "[].lastUsedAt",
+      "[].name",
+      "[].redirectUris",
+      "[].registration",
+      "[].registration=admin",
+      "[].registration=dynamic",
+      "[].registration=extension"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/oauth/settings": {
+    "params": [],
+    "body": [],
+    "response": ["dynamicRegistration"],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/office": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/service-accounts": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].email",
+      "[].id",
+      "[].name",
+      "[].status",
+      "[].tokens",
+      "[].tokens[].createdAt",
+      "[].tokens[].expiresAt",
+      "[].tokens[].id",
+      "[].tokens[].lastUsedAt",
+      "[].tokens[].name",
+      "[].tokens[].scopes"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/sharing": {
+    "params": [],
+    "body": [],
+    "response": [
+      "linksEnabled",
+      "maxDays",
+      "personal",
+      "personal.links",
+      "personal.shares",
+      "team",
+      "team.links",
+      "team.shares"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/spaces": {
+    "params": ["kind"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/sso/providers": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].adminGroup",
+      "[].allowedDomains",
+      "[].autoCreate",
+      "[].clientId",
+      "[].enabled",
+      "[].endSession",
+      "[].groupSync",
+      "[].groupSync=create",
+      "[].groupSync=existing",
+      "[].groupSync=off",
+      "[].groupsClaim",
+      "[].hasSecret",
+      "[].id",
+      "[].issuer",
+      "[].lastCheckAt",
+      "[].lastCheckError",
+      "[].linkByEmail",
+      "[].name",
+      "[].redirectUri",
+      "[].scopes",
+      "[].selectAccount",
+      "[].slug",
+      "[].trustEmail"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/storage": {
+    "params": [],
+    "body": [],
+    "response": ["defaultPool", "pools"],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/storage/providers": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/storage/spaces": {
+    "params": ["q"],
+    "body": [],
+    "response": [
+      "[].id",
+      "[].kind",
+      "[].kind=personal",
+      "[].kind=team",
+      "[].name",
+      "[].owner",
+      "[].owner.email",
+      "[].owner.name",
+      "[].storagePool",
+      "[].usedBytes"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/updates": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/users": {
+    "params": ["q", "status"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/users/{id}/directory-accounts": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["[].directoryName", "[].email", "[].id", "[].lastSignInAt", "[].username"],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/admin/users/{id}/identities": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "[].createdAt",
+      "[].email",
+      "[].id",
+      "[].lastSignInAt",
+      "[].providerName",
+      "[].providerSlug"
+    ],
+    "tokenScope": "admin"
+  },
+  "GET /api/v1/auth/client-login/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["clientName", "code", "expiresAt", "ip", "returnUrl"],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/directories": {
+    "params": [],
+    "body": [],
+    "response": [
+      "accounts",
+      "accounts[].directoryName",
+      "accounts[].email",
+      "accounts[].id",
+      "accounts[].lastSignInAt",
+      "accounts[].username",
+      "directories",
+      "directories[].id",
+      "directories[].name"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/extensions": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].appliesTo",
+      "[].appliesTo=both",
+      "[].appliesTo=files",
+      "[].appliesTo=folders",
+      "[].extensionId",
+      "[].extensionName",
+      "[].extensions",
+      "[].id",
+      "[].kind",
+      "[].kind=fileHandler",
+      "[].kind=itemAction",
+      "[].kind=sidebarPanel",
+      "[].mimeTypes",
+      "[].multiple",
+      "[].origin",
+      "[].title",
+      "[].url"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/identities": {
+    "params": [],
+    "body": [],
+    "response": [
+      "hasPassword",
+      "identities",
+      "identities[].createdAt",
+      "identities[].email",
+      "identities[].id",
+      "identities[].lastSignInAt",
+      "identities[].providerName",
+      "identities[].providerSlug"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/methods": {
+    "params": [],
+    "body": [],
+    "response": ["directory", "providers", "providers[].name", "providers[].slug"],
+    "tokenScope": null
+  },
+  "GET /api/v1/auth/oauth/grants": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].appName",
+      "[].appUri",
+      "[].createdAt",
+      "[].id",
+      "[].lastUsedAt",
+      "[].registration",
+      "[].registration=admin",
+      "[].registration=dynamic",
+      "[].registration=extension",
+      "[].resource",
+      "[].resource=api",
+      "[].resource=mcp",
+      "[].scopes"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/session": {
+    "params": [],
+    "body": [],
+    "response": ["session", "user"],
+    "tokenScope": "any"
+  },
+  "GET /api/v1/auth/sessions": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/auth/sso/{slug}/callback": {
+    "params": ["slug!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/auth/sso/{slug}/start": {
+    "params": ["returnTo", "slug!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/auth/sso/providers": {
+    "params": [],
+    "body": [],
+    "response": ["[].name", "[].slug"],
+    "tokenScope": null
+  },
+  "GET /api/v1/auth/tokens": {
+    "params": [],
+    "body": [],
+    "response": ["[].createdAt", "[].expiresAt", "[].id", "[].lastUsedAt", "[].name", "[].scopes"],
+    "tokenScope": "none (people only)"
+  },
+  "GET /api/v1/comments/{type}/{id}": {
+    "params": ["id!", "type!"],
+    "body": [],
+    "response": [
+      "canComment",
+      "comments",
+      "comments[].author",
+      "comments[].author.id",
+      "comments[].author.name",
+      "comments[].body",
+      "comments[].canDelete",
+      "comments[].canEdit",
+      "comments[].createdAt",
+      "comments[].editedAt",
+      "comments[].id",
+      "people",
+      "readAt"
+    ],
+    "tokenScope": "comments:read"
+  },
+  "GET /api/v1/comments/{type}/{id}/mentionable": {
+    "params": ["id!", "q", "type!"],
+    "body": [],
+    "response": ["[].displayName", "[].email", "[].id"],
+    "tokenScope": "comments:read"
+  },
+  "GET /api/v1/directory/users": {
+    "params": ["q!"],
+    "body": [],
+    "response": ["[].displayName", "[].email", "[].id"],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/files": {
+    "params": ["parentId", "spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["ancestors", "ancestors[].id", "ancestors[].name", "node"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/{id}/content": {
+    "params": ["id!", "inline", "version"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/{id}/playback-link": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["expiresAt", "url"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/{id}/thumbnail": {
+    "params": ["id!", "v"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/{id}/versions": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/archive": {
+    "params": ["ids!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/extract-jobs": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].archiveName",
+      "[].createdAt",
+      "[].doneBytes",
+      "[].doneEntries",
+      "[].error",
+      "[].id",
+      "[].nodeId",
+      "[].skipped",
+      "[].spaceId",
+      "[].status",
+      "[].status=cancelled",
+      "[].status=done",
+      "[].status=failed",
+      "[].status=queued",
+      "[].status=running",
+      "[].targetId",
+      "[].totalBytes",
+      "[].totalEntries",
+      "[].updatedAt"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/extract-jobs/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "archiveName",
+      "createdAt",
+      "doneBytes",
+      "doneEntries",
+      "error",
+      "id",
+      "nodeId",
+      "skipped",
+      "spaceId",
+      "status",
+      "status=cancelled",
+      "status=done",
+      "status=failed",
+      "status=queued",
+      "status=running",
+      "targetId",
+      "totalBytes",
+      "totalEntries",
+      "updatedAt"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/search": {
+    "params": ["kind", "limit", "q!", "spaceId"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/shared": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/sync/changes": {
+    "params": ["cursor!", "limit", "rootId", "spaceId!"],
+    "body": [],
+    "response": [
+      "cursor",
+      "items",
+      "items[].deleted",
+      "items[].deleted=true",
+      "items[].id",
+      "items[].node",
+      "more"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/sync/tree": {
+    "params": ["after", "limit", "rootId", "spaceId!"],
+    "body": [],
+    "response": ["cursor", "items", "next"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/files/trash": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/folders/{id}/children": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "[].id",
+      "[].kind",
+      "[].kind=file",
+      "[].kind=folder",
+      "[].mimeType",
+      "[].modifiedAt",
+      "[].name",
+      "[].sha256",
+      "[].size",
+      "[].updatedAt"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/groups": {
+    "params": [],
+    "body": [],
+    "response": ["[].description", "[].id", "[].isMember", "[].memberCount", "[].name"],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/groups/{groupId}/members": {
+    "params": ["groupId!"],
+    "body": [],
+    "response": [
+      "[].displayName",
+      "[].email",
+      "[].role",
+      "[].role=manager",
+      "[].role=member",
+      "[].userId"
+    ],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/media/albums": {
+    "params": ["spaceId"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/albums/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/albums/{id}/archive": {
+    "params": ["id!", "sidecars"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/assets/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/assets/{id}/faces": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/assets/{id}/original": {
+    "params": ["id!", "inline"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/assets/{id}/playback-link": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["expiresAt", "url"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/assets/{id}/rendition/{kind}": {
+    "params": ["id!", "kind!", "v"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/collections": {
+    "params": ["spaceId"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/duplicates": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [
+      "canEdit",
+      "groups",
+      "groups[][].archived",
+      "groups[][].durationMs",
+      "groups[][].favorite",
+      "groups[][].height",
+      "groups[][].id",
+      "groups[][].kind",
+      "groups[][].kind=photo",
+      "groups[][].kind=video",
+      "groups[][].mimeType",
+      "groups[][].originalName",
+      "groups[][].rating",
+      "groups[][].renditions",
+      "groups[][].renditions.poster",
+      "groups[][].renditions.preview",
+      "groups[][].renditions.thumb",
+      "groups[][].renditions.video",
+      "groups[][].sizeBytes",
+      "groups[][].sortAt",
+      "groups[][].spaceId",
+      "groups[][].takenAt",
+      "groups[][].title",
+      "groups[][].width",
+      "pending"
+    ],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/faces/{id}/crop": {
+    "params": ["id!", "size"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/faces/settings": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": ["allowed", "canChange", "canEdit", "enabled", "scanned", "total"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/faces/suggestions": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/libraries/{id}/export": {
+    "params": ["id!", "sidecars"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/months": {
+    "params": [
+      "archived",
+      "favorites",
+      "from",
+      "kind",
+      "order",
+      "personId",
+      "place",
+      "q",
+      "spaceId",
+      "tagId",
+      "to",
+      "trashed"
+    ],
+    "body": [],
+    "response": ["[].count", "[].month"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/people": {
+    "params": ["hidden", "spaceId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/people/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "canEdit",
+      "coverFaceId",
+      "faceCount",
+      "hidden",
+      "id",
+      "name",
+      "photoCount",
+      "spaceId"
+    ],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/people/{id}/faces": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["[].assetId", "[].id", "[].locked"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/places": {
+    "params": ["spaceId"],
+    "body": [],
+    "response": ["[].city", "[].count", "[].country", "[].coverAssetId"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/tags": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": ["[].count", "[].id", "[].name"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/media/timeline": {
+    "params": [
+      "archived",
+      "cursor",
+      "favorites",
+      "from",
+      "kind",
+      "limit",
+      "order",
+      "personId",
+      "place",
+      "q",
+      "spaceId",
+      "tagId",
+      "to",
+      "trashed"
+    ],
+    "body": [],
+    "response": ["items", "nextCursor"],
+    "tokenScope": "photos:read"
+  },
+  "GET /api/v1/notifications": {
+    "params": ["before", "limit", "unread"],
+    "body": [],
+    "response": [
+      "items",
+      "items[].actor",
+      "items[].actor.id",
+      "items[].actor.name",
+      "items[].count",
+      "items[].createdAt",
+      "items[].excerpt",
+      "items[].id",
+      "items[].link",
+      "items[].read",
+      "items[].text",
+      "items[].type",
+      "items[].type=admin.alert",
+      "items[].type=comment.mention",
+      "items[].type=comment.reply",
+      "items[].type=link.upload",
+      "items[].type=quota.warning",
+      "items[].type=share.received",
+      "items[].updatedAt",
+      "nextCursor",
+      "unread"
+    ],
+    "tokenScope": "notifications"
+  },
+  "GET /api/v1/notifications/preferences": {
+    "params": [],
+    "body": [],
+    "response": [
+      "emailFrequency",
+      "emailFrequency=daily",
+      "emailFrequency=immediate",
+      "emailFrequency=off",
+      "emailIncludeContent",
+      "types",
+      "types.admin.alert",
+      "types.admin.alert.app",
+      "types.admin.alert.email",
+      "types.comment.mention",
+      "types.comment.mention.app",
+      "types.comment.mention.email",
+      "types.comment.reply",
+      "types.comment.reply.app",
+      "types.comment.reply.email",
+      "types.link.upload",
+      "types.link.upload.app",
+      "types.link.upload.email",
+      "types.quota.warning",
+      "types.quota.warning.app",
+      "types.quota.warning.email",
+      "types.share.received",
+      "types.share.received.app",
+      "types.share.received.email"
+    ],
+    "tokenScope": "notifications"
+  },
+  "GET /api/v1/office/capabilities": {
+    "params": [],
+    "body": [],
+    "response": ["edit", "enabled", "view"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/office/recent": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/office/templates": {
+    "params": ["spaceId"],
+    "body": [],
+    "response": ["[].id", "[].name", "[].spaceId"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [
+      "canEdit",
+      "pages",
+      "pages[].icon",
+      "pages[].id",
+      "pages[].isHome",
+      "pages[].parentId",
+      "pages[].position",
+      "pages[].title",
+      "pages[].updatedAt"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/{id}/versions": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "[].author",
+      "[].author.id",
+      "[].author.name",
+      "[].createdAt",
+      "[].id",
+      "[].revision",
+      "[].title",
+      "[].updatedAt"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/{id}/versions/{versionId}": {
+    "params": ["id!", "versionId!"],
+    "body": [],
+    "response": ["content", "content.content", "content.type", "content.type=doc", "title"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/home": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": ["id"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/search": {
+    "params": ["limit", "q!", "spaceId"],
+    "body": [],
+    "response": ["[].excerpt", "[].icon", "[].id", "[].spaceId", "[].title"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/pages/trash": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": ["[].icon", "[].id", "[].subpages", "[].title", "[].trashedAt"],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/play/{ticket}/{name}": {
+    "params": ["name!", "ticket!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/presence": {
+    "params": ["topic!"],
+    "body": [],
+    "response": [
+      "[].id",
+      "[].message",
+      "[].name",
+      "[].shown",
+      "[].shown=away",
+      "[].shown=dnd",
+      "[].shown=offline",
+      "[].shown=online"
+    ],
+    "tokenScope": "any"
+  },
+  "GET /api/v1/public/links/{token}": {
+    "params": ["token!"],
+    "body": [],
+    "response": [
+      "expiresAt",
+      "kind",
+      "kind=album",
+      "kind=file",
+      "kind=folder",
+      "mimeType",
+      "name",
+      "requiresPassword",
+      "scope",
+      "scope=edit",
+      "scope=upload",
+      "scope=view",
+      "size"
+    ],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/album": {
+    "params": ["token!"],
+    "body": [],
+    "response": [
+      "description",
+      "items",
+      "items[].durationMs",
+      "items[].height",
+      "items[].id",
+      "items[].kind",
+      "items[].kind=photo",
+      "items[].kind=video",
+      "items[].mimeType",
+      "items[].name",
+      "items[].renditions",
+      "items[].renditions.poster",
+      "items[].renditions.preview",
+      "items[].renditions.thumb",
+      "items[].renditions.video",
+      "items[].takenAt",
+      "items[].width",
+      "title"
+    ],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/album/{id}/original": {
+    "params": ["id!", "inline", "token!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/album/{id}/rendition/{kind}": {
+    "params": ["id!", "kind!", "token!", "v"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/album/archive": {
+    "params": ["token!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/archive": {
+    "params": ["ids", "token!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/content/{id}": {
+    "params": ["id!", "inline", "token!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/folders/{id}": {
+    "params": ["id!", "token!"],
+    "body": [],
+    "response": ["ancestors", "ancestors[].id", "ancestors[].name", "name"],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/items": {
+    "params": ["folder", "token!"],
+    "body": [],
+    "response": [
+      "[].id",
+      "[].kind",
+      "[].kind=file",
+      "[].kind=folder",
+      "[].mimeType",
+      "[].modifiedAt",
+      "[].name",
+      "[].parentId",
+      "[].size",
+      "[].updatedAt"
+    ],
+    "tokenScope": null
+  },
+  "GET /api/v1/public/links/{token}/office": {
+    "params": ["token!"],
+    "body": [],
+    "response": ["edit", "enabled", "view"],
+    "tokenScope": null
+  },
+  "GET /api/v1/realtime": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "any"
+  },
+  "GET /api/v1/setup": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/sharing/links": {
+    "params": ["albumId!", "nodeId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/sharing/policy": {
+    "params": ["albumId", "nodeId"],
+    "body": [],
+    "response": [
+      "defaultDays",
+      "linksEnabled",
+      "linksReason",
+      "maxDays",
+      "sharesEnabled",
+      "sharesReason"
+    ],
+    "tokenScope": "sharing"
+  },
+  "GET /api/v1/spaces": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].homePageId",
+      "[].id",
+      "[].kind",
+      "[].kind=personal",
+      "[].kind=team",
+      "[].name",
+      "[].role",
+      "[].role=commenter",
+      "[].role=editor",
+      "[].role=owner",
+      "[].role=viewer"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/spaces/{id}/usage": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/spaces/{spaceId}": {
+    "params": ["spaceId!"],
+    "body": [],
+    "response": [
+      "canManage",
+      "id",
+      "kind",
+      "kind=personal",
+      "kind=team",
+      "members",
+      "members[].detail",
+      "members[].name",
+      "members[].principalId",
+      "members[].principalType",
+      "members[].principalType=group",
+      "members[].principalType=user",
+      "members[].role",
+      "members[].role=commenter",
+      "members[].role=editor",
+      "members[].role=owner",
+      "members[].role=viewer",
+      "name",
+      "quotaBytes",
+      "role",
+      "role=commenter",
+      "role=editor",
+      "role=owner",
+      "role=viewer",
+      "sharing",
+      "storagePool"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/status": {
+    "params": [],
+    "body": [],
+    "response": [
+      "availability",
+      "availability=auto",
+      "availability=away",
+      "availability=dnd",
+      "availability=invisible",
+      "clearAt",
+      "message",
+      "shown",
+      "shown=away",
+      "shown=dnd",
+      "shown=offline",
+      "shown=online"
+    ],
+    "tokenScope": "any"
+  },
+  "GET /api/v1/status/people": {
+    "params": ["ids!"],
+    "body": [],
+    "response": [
+      "[].id",
+      "[].message",
+      "[].name",
+      "[].shown",
+      "[].shown=away",
+      "[].shown=dnd",
+      "[].shown=offline",
+      "[].shown=online"
+    ],
+    "tokenScope": "any"
+  },
+  "GET /api/v1/uploads": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].createdAt",
+      "[].expiresAt",
+      "[].id",
+      "[].name",
+      "[].parentId",
+      "[].size",
+      "[].spaceId"
+    ],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/uploads/{id}": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:read"
+  },
+  "GET /api/v1/webhooks": {
+    "params": [],
+    "body": [],
+    "response": [
+      "[].allowPrivate",
+      "[].consecutiveFailures",
+      "[].createdAt",
+      "[].disabledReason",
+      "[].enabled",
+      "[].events",
+      "[].folderId",
+      "[].id",
+      "[].lastDeliveryAt",
+      "[].name",
+      "[].url"
+    ],
+    "tokenScope": "webhooks"
+  },
+  "GET /api/v1/webhooks/{id}/deliveries": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "[].attempts",
+      "[].createdAt",
+      "[].durationMs",
+      "[].eventType",
+      "[].id",
+      "[].lastAttemptAt",
+      "[].lastError",
+      "[].lastStatus",
+      "[].nextAttemptAt",
+      "[].payload",
+      "[].status",
+      "[].status=delivered",
+      "[].status=failed",
+      "[].status=pending"
+    ],
+    "tokenScope": "webhooks"
+  },
+  "GET /api/v1/webhooks/events": {
+    "params": [],
+    "body": [],
+    "response": ["[].description", "[].type"],
+    "tokenScope": "webhooks"
+  },
+  "GET /api/v1/wopi/files/{id}": {
+    "params": ["access_token", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "GET /api/v1/wopi/files/{id}/contents": {
+    "params": ["access_token", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "PATCH /api/v1/admin/extensions/{id}": {
+    "params": ["id!"],
+    "body": ["enabled!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PATCH /api/v1/admin/oauth/clients/{id}": {
+    "params": ["id!"],
+    "body": ["disabled!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PATCH /api/v1/admin/spaces/{id}": {
+    "params": ["id!"],
+    "body": ["quotaBytes", "storagePool"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PATCH /api/v1/admin/storage/pools/{id}": {
+    "params": ["id!"],
+    "body": [
+      "acceptingWrites",
+      "accessKeyId",
+      "bucket",
+      "endpoint",
+      "forcePathStyle",
+      "name",
+      "path",
+      "provider",
+      "region",
+      "secretAccessKey",
+      "serverSideEncryption"
+    ],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PATCH /api/v1/admin/users/{id}": {
+    "params": ["id!"],
+    "body": ["displayName", "email", "isAdmin", "quotaBytes", "status", "storagePool"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PATCH /api/v1/comments/{commentId}": {
+    "params": ["commentId!"],
+    "body": ["body!"],
+    "response": [
+      "comment",
+      "comment.author",
+      "comment.author.id",
+      "comment.author.name",
+      "comment.body",
+      "comment.canDelete",
+      "comment.canEdit",
+      "comment.createdAt",
+      "comment.editedAt",
+      "comment.id",
+      "people"
+    ],
+    "tokenScope": "comments:write"
+  },
+  "PATCH /api/v1/files/{id}": {
+    "params": ["id!"],
+    "body": ["name", "parentId"],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "PATCH /api/v1/groups/{groupId}": {
+    "params": ["groupId!"],
+    "body": ["description", "name"],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "PATCH /api/v1/media/albums/{id}": {
+    "params": ["id!"],
+    "body": ["collectionId", "coverAssetId", "description", "title"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PATCH /api/v1/media/assets/{id}": {
+    "params": ["id!"],
+    "body": ["archived", "description", "rating", "takenAt", "title"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PATCH /api/v1/media/collections/{id}": {
+    "params": ["id!"],
+    "body": ["description", "title"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PATCH /api/v1/media/people/{id}": {
+    "params": ["id!"],
+    "body": ["coverFaceId", "hidden", "name"],
+    "response": ["id", "merged"],
+    "tokenScope": "photos:write"
+  },
+  "PATCH /api/v1/pages/{id}": {
+    "params": ["id!"],
+    "body": ["baseRevision", "content", "icon", "title"],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:write"
+  },
+  "PATCH /api/v1/spaces/{spaceId}": {
+    "params": ["spaceId!"],
+    "body": ["name!"],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "PATCH /api/v1/spaces/{spaceId}/sharing": {
+    "params": ["spaceId!"],
+    "body": ["links", "shares"],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "POST /api/v1/access/{type}/{id}": {
+    "params": ["id!", "type!"],
+    "body": ["expiresAt", "principalId!", "principalType!", "role!"],
+    "response": ["grantId"],
+    "tokenScope": "sharing"
+  },
+  "POST /api/v1/admin/directories": {
+    "params": [],
+    "body": [
+      "adminGroup",
+      "autoCreate",
+      "bindDn!",
+      "bindPassword",
+      "caCert",
+      "deprovision",
+      "emailAttribute",
+      "enabled",
+      "groupBaseDn",
+      "groupFilter",
+      "groupMemberAttribute",
+      "groupNameAttribute",
+      "groupSync",
+      "idAttribute",
+      "linkByEmail",
+      "loginAttribute",
+      "name!",
+      "nameAttribute",
+      "startTls",
+      "syncIntervalMinutes",
+      "url!",
+      "userBaseDn!",
+      "userFilter"
+    ],
+    "response": [
+      "adminGroup",
+      "autoCreate",
+      "bindDn",
+      "caCert",
+      "deprovision",
+      "deprovision=disable",
+      "deprovision=none",
+      "emailAttribute",
+      "enabled",
+      "groupBaseDn",
+      "groupFilter",
+      "groupMemberAttribute",
+      "groupNameAttribute",
+      "groupSync",
+      "groupSync=create",
+      "groupSync=existing",
+      "groupSync=off",
+      "id",
+      "idAttribute",
+      "lastSyncAt",
+      "lastSyncError",
+      "lastSyncResult",
+      "linkByEmail",
+      "loginAttribute",
+      "name",
+      "nameAttribute",
+      "startTls",
+      "syncIntervalMinutes",
+      "url",
+      "userBaseDn",
+      "userFilter"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/directories/{id}/sync": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["disabled", "groupChanges", "people", "reenabled", "updated"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/directories/{id}/test": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["groups", "people", "sample"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/extensions": {
+    "params": [],
+    "body": ["allowPrivate", "url!"],
+    "response": ["id"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/extensions/{id}/update": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["addedScopes", "version"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/extensions/preview": {
+    "params": [],
+    "body": ["allowPrivate", "url!"],
+    "response": [
+      "contributions",
+      "contributions[].appliesTo",
+      "contributions[].appliesTo=both",
+      "contributions[].appliesTo=files",
+      "contributions[].appliesTo=folders",
+      "contributions[].extensionId",
+      "contributions[].extensionName",
+      "contributions[].extensions",
+      "contributions[].id",
+      "contributions[].kind",
+      "contributions[].kind=fileHandler",
+      "contributions[].kind=itemAction",
+      "contributions[].kind=sidebarPanel",
+      "contributions[].mimeTypes",
+      "contributions[].multiple",
+      "contributions[].origin",
+      "contributions[].title",
+      "contributions[].url",
+      "manifest",
+      "manifest.description",
+      "manifest.id",
+      "manifest.name",
+      "manifest.publisher",
+      "manifest.publisher.name",
+      "manifest.publisher.url",
+      "manifest.scopes",
+      "manifest.version",
+      "origin"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/mail/test": {
+    "params": [],
+    "body": ["settings", "to!"],
+    "response": ["error", "ms", "ok"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/oauth/clients": {
+    "params": [],
+    "body": ["clientUri", "confidential", "name!", "redirectUris!"],
+    "response": ["clientId", "clientSecret"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/office/check": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/service-accounts": {
+    "params": [],
+    "body": ["name!"],
+    "response": ["email", "id", "name"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/service-accounts/{id}/tokens": {
+    "params": ["id!"],
+    "body": ["expiresInDays", "name!", "scopes!"],
+    "response": [
+      "info",
+      "info.createdAt",
+      "info.expiresAt",
+      "info.id",
+      "info.lastUsedAt",
+      "info.name",
+      "info.scopes",
+      "token"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/sso/providers": {
+    "params": [],
+    "body": [
+      "adminGroup",
+      "allowedDomains",
+      "autoCreate",
+      "clientId!",
+      "clientSecret",
+      "enabled",
+      "endSession",
+      "groupSync",
+      "groupsClaim",
+      "issuer!",
+      "linkByEmail",
+      "name!",
+      "scopes",
+      "selectAccount",
+      "slug!",
+      "trustEmail"
+    ],
+    "response": [
+      "adminGroup",
+      "allowedDomains",
+      "autoCreate",
+      "clientId",
+      "enabled",
+      "endSession",
+      "groupSync",
+      "groupSync=create",
+      "groupSync=existing",
+      "groupSync=off",
+      "groupsClaim",
+      "hasSecret",
+      "id",
+      "issuer",
+      "lastCheckAt",
+      "lastCheckError",
+      "linkByEmail",
+      "name",
+      "redirectUri",
+      "scopes",
+      "selectAccount",
+      "slug",
+      "trustEmail"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/sso/providers/{id}/check": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "adminGroup",
+      "allowedDomains",
+      "autoCreate",
+      "clientId",
+      "enabled",
+      "endSession",
+      "groupSync",
+      "groupSync=create",
+      "groupSync=existing",
+      "groupSync=off",
+      "groupsClaim",
+      "hasSecret",
+      "id",
+      "issuer",
+      "lastCheckAt",
+      "lastCheckError",
+      "linkByEmail",
+      "name",
+      "redirectUri",
+      "scopes",
+      "selectAccount",
+      "slug",
+      "trustEmail"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/storage/pools": {
+    "params": [],
+    "body": [
+      "accessKeyId",
+      "bucket",
+      "endpoint",
+      "forcePathStyle",
+      "id!",
+      "name!",
+      "path",
+      "provider!",
+      "region",
+      "secretAccessKey",
+      "serverSideEncryption"
+    ],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/storage/pools/{id}/check": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "ok",
+      "steps",
+      "steps[].error",
+      "steps[].ms",
+      "steps[].ok",
+      "steps[].step",
+      "steps[].step=delete",
+      "steps[].step=list",
+      "steps[].step=multipart",
+      "steps[].step=read",
+      "steps[].step=write"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/storage/test": {
+    "params": [],
+    "body": [
+      "accessKeyId",
+      "bucket",
+      "endpoint",
+      "forcePathStyle",
+      "path",
+      "poolId",
+      "provider!",
+      "region",
+      "secretAccessKey",
+      "serverSideEncryption"
+    ],
+    "response": [
+      "ok",
+      "steps",
+      "steps[].error",
+      "steps[].ms",
+      "steps[].ok",
+      "steps[].step",
+      "steps[].step=delete",
+      "steps[].step=list",
+      "steps[].step=multipart",
+      "steps[].step=read",
+      "steps[].step=write"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/updates/check": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/updates/install": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/users": {
+    "params": [],
+    "body": ["displayName!", "email!", "invite", "isAdmin", "mustChangePassword", "password"],
+    "response": [
+      "displayName",
+      "email",
+      "id",
+      "invited",
+      "isAdmin",
+      "mfaEnabled",
+      "mustChangePassword",
+      "temporaryPassword"
+    ],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/users/{id}/reset-mfa": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/admin/users/{id}/reset-password": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["temporaryPassword"],
+    "tokenScope": "admin"
+  },
+  "POST /api/v1/auth/client-login": {
+    "params": [],
+    "body": ["clientName!", "returnUrl"],
+    "response": ["code", "expiresAt", "loginUrl", "pollToken", "pollUrl"],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/client-login/{id}/approve": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/client-login/{id}/deny": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/client-login/poll": {
+    "params": [],
+    "body": ["pollToken!"],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/directories/{id}/link": {
+    "params": ["id!"],
+    "body": ["password!", "username!"],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/extensions/{id}/consent": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["accessToken", "expiresAt", "scopes"],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/extensions/{id}/token": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "accessToken",
+      "consentRequired",
+      "consentRequired=false",
+      "consentRequired=true",
+      "expiresAt",
+      "name",
+      "scopes"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/login": {
+    "params": [],
+    "body": ["email!", "password!"],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/logout": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/mfa/totp": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/mfa/totp/activate": {
+    "params": [],
+    "body": ["code!"],
+    "response": [
+      "recoveryCodes",
+      "session",
+      "status",
+      "status=authenticated",
+      "status=mfa_required",
+      "token",
+      "user"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/mfa/verify": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/oauth/decide": {
+    "params": [],
+    "body": ["approve!", "params!", "scopes"],
+    "response": ["redirectTo"],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/oauth/describe": {
+    "params": [],
+    "body": [
+      "client_id",
+      "code_challenge",
+      "code_challenge_method",
+      "redirect_uri",
+      "resource",
+      "response_type",
+      "scope",
+      "state"
+    ],
+    "response": [
+      "client",
+      "client.clientUri",
+      "client.logoUri",
+      "client.name",
+      "client.redirectHost",
+      "client.registration",
+      "client.registration=admin",
+      "client.registration=dynamic",
+      "client.registration=extension",
+      "redirectError",
+      "resource",
+      "resource=api",
+      "resource=mcp",
+      "scopes",
+      "scopes[].description",
+      "scopes[].name"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/password": {
+    "params": [],
+    "body": ["currentPassword!", "newPassword!"],
+    "response": [],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/password-reset/confirm": {
+    "params": [],
+    "body": ["newPassword!", "token!"],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/password-reset/request": {
+    "params": [],
+    "body": ["email!"],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/auth/sessions/revoke-others": {
+    "params": [],
+    "body": [],
+    "response": ["revoked"],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/sso/{slug}/link": {
+    "params": ["slug!"],
+    "body": [],
+    "response": ["url"],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/auth/tokens": {
+    "params": [],
+    "body": ["expiresInDays", "name!", "scopes!"],
+    "response": [
+      "info",
+      "info.createdAt",
+      "info.expiresAt",
+      "info.id",
+      "info.lastUsedAt",
+      "info.name",
+      "info.scopes",
+      "token"
+    ],
+    "tokenScope": "none (people only)"
+  },
+  "POST /api/v1/comments/{type}/{id}": {
+    "params": ["id!", "type!"],
+    "body": ["body!"],
+    "response": [
+      "comment",
+      "comment.author",
+      "comment.author.id",
+      "comment.author.name",
+      "comment.body",
+      "comment.canDelete",
+      "comment.canEdit",
+      "comment.createdAt",
+      "comment.editedAt",
+      "comment.id",
+      "people"
+    ],
+    "tokenScope": "comments:write"
+  },
+  "POST /api/v1/comments/{type}/{id}/read": {
+    "params": ["id!", "type!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "comments:write"
+  },
+  "POST /api/v1/comments/counts": {
+    "params": [],
+    "body": ["ids!", "type!"],
+    "response": [],
+    "tokenScope": "comments:write"
+  },
+  "POST /api/v1/files/{id}/extract": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "archiveName",
+      "createdAt",
+      "doneBytes",
+      "doneEntries",
+      "error",
+      "id",
+      "nodeId",
+      "skipped",
+      "spaceId",
+      "status",
+      "status=cancelled",
+      "status=done",
+      "status=failed",
+      "status=queued",
+      "status=running",
+      "targetId",
+      "totalBytes",
+      "totalEntries",
+      "updatedAt"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/files/{id}/restore": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/files/{id}/trash": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/files/{id}/versions/{versionId}/restore": {
+    "params": ["id!", "versionId!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/files/extract-jobs/{id}/cancel": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/files/folders": {
+    "params": [],
+    "body": ["name!", "parentId", "spaceId!"],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/groups": {
+    "params": [],
+    "body": ["description", "name!"],
+    "response": ["id", "name"],
+    "tokenScope": "sharing"
+  },
+  "POST /api/v1/media/albums": {
+    "params": [],
+    "body": ["assetIds", "collectionId", "description", "spaceId!", "title!"],
+    "response": ["id"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/albums/{id}/items": {
+    "params": ["id!"],
+    "body": ["ids!"],
+    "response": ["added"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/albums/{id}/items/remove": {
+    "params": ["id!"],
+    "body": ["ids!"],
+    "response": ["removed"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/albums/by-title": {
+    "params": [],
+    "body": ["groups!", "spaceId!"],
+    "response": ["[].added", "[].created", "[].id", "[].title"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/assets/delete": {
+    "params": [],
+    "body": ["ids!"],
+    "response": ["count"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/assets/restore": {
+    "params": [],
+    "body": ["ids!"],
+    "response": ["count"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/assets/trash": {
+    "params": [],
+    "body": ["ids!"],
+    "response": ["count"],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/collections": {
+    "params": [],
+    "body": ["description", "spaceId!", "title!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/duplicates/not": {
+    "params": [],
+    "body": ["ids!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/duplicates/scan": {
+    "params": [],
+    "body": ["spaceId!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/export": {
+    "params": [],
+    "body": ["ids!", "sidecars"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/faces/{id}/not": {
+    "params": ["id!"],
+    "body": ["personId!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/faces/suggestions/answer": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/import/files": {
+    "params": [],
+    "body": ["albumPerFolder", "nodeIds!", "spaceId!"],
+    "response": [
+      "added",
+      "albums",
+      "albums[].added",
+      "albums[].created",
+      "albums[].id",
+      "albums[].title",
+      "alreadyThere",
+      "sidecars",
+      "skipped"
+    ],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/media/people/{id}/merge": {
+    "params": ["id!"],
+    "body": ["ids!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "POST /api/v1/notifications/read": {
+    "params": [],
+    "body": ["ids"],
+    "response": ["updated"],
+    "tokenScope": "notifications"
+  },
+  "POST /api/v1/oauth/register": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/oauth/revoke": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/oauth/token": {
+    "params": [],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/office/documents": {
+    "params": [],
+    "body": ["kind", "name", "parentId", "spaceId!", "templateId"],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/office/sessions": {
+    "params": [],
+    "body": ["lang", "nodeId!"],
+    "response": ["accessToken", "accessTokenTtl", "mode", "mode=edit", "mode=view", "name", "url"],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/pages": {
+    "params": [],
+    "body": ["content", "home", "icon", "parentId", "spaceId!", "title"],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/pages/{id}/move": {
+    "params": ["id!"],
+    "body": ["index!", "parentId!"],
+    "response": [
+      "canEdit",
+      "pages",
+      "pages[].icon",
+      "pages[].id",
+      "pages[].isHome",
+      "pages[].parentId",
+      "pages[].position",
+      "pages[].title",
+      "pages[].updatedAt"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/pages/{id}/restore": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/pages/{id}/trash": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/pages/{id}/versions/{versionId}/restore": {
+    "params": ["id!", "versionId!"],
+    "body": [],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/public/links/{token}/office": {
+    "params": ["token!"],
+    "body": ["lang", "nodeId!"],
+    "response": ["accessToken", "accessTokenTtl", "mode", "mode=edit", "mode=view", "name", "url"],
+    "tokenScope": null
+  },
+  "POST /api/v1/public/links/{token}/open": {
+    "params": ["token!"],
+    "body": ["password"],
+    "response": ["expiresAt", "session"],
+    "tokenScope": null
+  },
+  "POST /api/v1/setup": {
+    "params": [],
+    "body": ["displayName!", "email!", "password!", "setupToken"],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/sharing/links": {
+    "params": [],
+    "body": ["albumId", "expiresAt", "label", "nodeId", "password", "scope"],
+    "response": ["link", "url"],
+    "tokenScope": "sharing"
+  },
+  "POST /api/v1/spaces": {
+    "params": [],
+    "body": ["name!"],
+    "response": ["id"],
+    "tokenScope": "sharing"
+  },
+  "POST /api/v1/tokens": {
+    "params": [],
+    "body": ["action!", "resourceId!", "resourceType!"],
+    "response": ["expiresAt", "token"],
+    "tokenScope": "files:read"
+  },
+  "POST /api/v1/uploads": {
+    "params": [],
+    "body": [
+      "contentType",
+      "fileModifiedAt",
+      "name!",
+      "onConflict",
+      "parentId",
+      "sha256",
+      "size!",
+      "spaceId!",
+      "target"
+    ],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/uploads/{id}/complete": {
+    "params": ["id!"],
+    "body": [],
+    "response": [
+      "assetId",
+      "created",
+      "name",
+      "nodeId",
+      "status",
+      "status=added",
+      "status=duplicate",
+      "status=sidecar"
+    ],
+    "tokenScope": "files:write"
+  },
+  "POST /api/v1/webhooks": {
+    "params": [],
+    "body": ["allowPrivate", "enabled", "events", "folderId", "name!", "url!"],
+    "response": [
+      "secret",
+      "webhook",
+      "webhook.allowPrivate",
+      "webhook.consecutiveFailures",
+      "webhook.createdAt",
+      "webhook.disabledReason",
+      "webhook.enabled",
+      "webhook.events",
+      "webhook.folderId",
+      "webhook.id",
+      "webhook.lastDeliveryAt",
+      "webhook.name",
+      "webhook.url"
+    ],
+    "tokenScope": "webhooks"
+  },
+  "POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/redeliver": {
+    "params": ["deliveryId!", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "webhooks"
+  },
+  "POST /api/v1/webhooks/{id}/ping": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "webhooks"
+  },
+  "POST /api/v1/webhooks/{id}/secret": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["secret"],
+    "tokenScope": "webhooks"
+  },
+  "POST /api/v1/wopi/files/{id}": {
+    "params": ["access_token", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "POST /api/v1/wopi/files/{id}/contents": {
+    "params": ["access_token", "id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": null
+  },
+  "PUT /api/v1/admin/directories/{id}": {
+    "params": ["id!"],
+    "body": [
+      "adminGroup",
+      "autoCreate",
+      "bindDn!",
+      "bindPassword",
+      "caCert",
+      "deprovision",
+      "emailAttribute",
+      "enabled",
+      "groupBaseDn",
+      "groupFilter",
+      "groupMemberAttribute",
+      "groupNameAttribute",
+      "groupSync",
+      "idAttribute",
+      "linkByEmail",
+      "loginAttribute",
+      "name!",
+      "nameAttribute",
+      "startTls",
+      "syncIntervalMinutes",
+      "url!",
+      "userBaseDn!",
+      "userFilter"
+    ],
+    "response": [
+      "adminGroup",
+      "autoCreate",
+      "bindDn",
+      "caCert",
+      "deprovision",
+      "deprovision=disable",
+      "deprovision=none",
+      "emailAttribute",
+      "enabled",
+      "groupBaseDn",
+      "groupFilter",
+      "groupMemberAttribute",
+      "groupNameAttribute",
+      "groupSync",
+      "groupSync=create",
+      "groupSync=existing",
+      "groupSync=off",
+      "id",
+      "idAttribute",
+      "lastSyncAt",
+      "lastSyncError",
+      "lastSyncResult",
+      "linkByEmail",
+      "loginAttribute",
+      "name",
+      "nameAttribute",
+      "startTls",
+      "syncIntervalMinutes",
+      "url",
+      "userBaseDn",
+      "userFilter"
+    ],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/faces": {
+    "params": [],
+    "body": ["enabled!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/mail": {
+    "params": [],
+    "body": ["fromAddress!", "fromName!", "mailgun", "microsoft365", "provider!", "secret", "smtp"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/oauth/settings": {
+    "params": [],
+    "body": ["dynamicRegistration!"],
+    "response": ["dynamicRegistration"],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/office": {
+    "params": [],
+    "body": ["discoveryUrl", "enabled", "serverUrl!", "wopiUrl"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/office/format": {
+    "params": [],
+    "body": ["format!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/sharing": {
+    "params": [],
+    "body": ["personal!", "team!"],
+    "response": [
+      "linksEnabled",
+      "maxDays",
+      "personal",
+      "personal.links",
+      "personal.shares",
+      "team",
+      "team.links",
+      "team.shares"
+    ],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/spaces/{id}/quota": {
+    "params": ["id!"],
+    "body": ["quotaBytes!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/sso/providers/{id}": {
+    "params": ["id!"],
+    "body": [
+      "adminGroup",
+      "allowedDomains",
+      "autoCreate",
+      "clientId!",
+      "clientSecret",
+      "enabled",
+      "endSession",
+      "groupSync",
+      "groupsClaim",
+      "issuer!",
+      "linkByEmail",
+      "name!",
+      "scopes",
+      "selectAccount",
+      "slug!",
+      "trustEmail"
+    ],
+    "response": [
+      "adminGroup",
+      "allowedDomains",
+      "autoCreate",
+      "clientId",
+      "enabled",
+      "endSession",
+      "groupSync",
+      "groupSync=create",
+      "groupSync=existing",
+      "groupSync=off",
+      "groupsClaim",
+      "hasSecret",
+      "id",
+      "issuer",
+      "lastCheckAt",
+      "lastCheckError",
+      "linkByEmail",
+      "name",
+      "redirectUri",
+      "scopes",
+      "selectAccount",
+      "slug",
+      "trustEmail"
+    ],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/storage/default": {
+    "params": [],
+    "body": ["poolId!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/storage/spaces/{id}": {
+    "params": ["id!"],
+    "body": ["poolId!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/admin/updates/auto": {
+    "params": [],
+    "body": ["enabled!"],
+    "response": [],
+    "tokenScope": "admin"
+  },
+  "PUT /api/v1/files/content": {
+    "params": ["modifiedAt", "name!", "onConflict", "parentId", "spaceId!"],
+    "body": [],
+    "response": ["created", "node", "version"],
+    "tokenScope": "files:write"
+  },
+  "PUT /api/v1/groups/{groupId}/members/{userId}": {
+    "params": ["groupId!", "userId!"],
+    "body": ["role"],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "PUT /api/v1/media/albums/{id}/order": {
+    "params": ["id!"],
+    "body": ["ids!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/media/assets/{id}/favorite": {
+    "params": ["id!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/media/assets/{id}/tags": {
+    "params": ["id!"],
+    "body": ["names!"],
+    "response": ["names"],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/media/faces/{id}/person": {
+    "params": ["id!"],
+    "body": [],
+    "response": ["personId"],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/media/faces/settings": {
+    "params": [],
+    "body": ["enabled!", "spaceId!"],
+    "response": [],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/media/upload": {
+    "params": ["modified", "name!", "spaceId!"],
+    "body": [],
+    "response": ["assetId", "status", "status=added", "status=duplicate", "status=sidecar"],
+    "tokenScope": "photos:write"
+  },
+  "PUT /api/v1/notifications/preferences": {
+    "params": [],
+    "body": ["emailFrequency!", "emailIncludeContent!", "types!"],
+    "response": [
+      "emailFrequency",
+      "emailFrequency=daily",
+      "emailFrequency=immediate",
+      "emailFrequency=off",
+      "emailIncludeContent",
+      "types",
+      "types.admin.alert",
+      "types.admin.alert.app",
+      "types.admin.alert.email",
+      "types.comment.mention",
+      "types.comment.mention.app",
+      "types.comment.mention.email",
+      "types.comment.reply",
+      "types.comment.reply.app",
+      "types.comment.reply.email",
+      "types.link.upload",
+      "types.link.upload.app",
+      "types.link.upload.email",
+      "types.quota.warning",
+      "types.quota.warning.app",
+      "types.quota.warning.email",
+      "types.share.received",
+      "types.share.received.app",
+      "types.share.received.email"
+    ],
+    "tokenScope": "notifications"
+  },
+  "PUT /api/v1/pages/{id}/home": {
+    "params": ["id!"],
+    "body": ["home!"],
+    "response": [
+      "canComment",
+      "canEdit",
+      "content",
+      "content.content",
+      "content.type",
+      "content.type=doc",
+      "createdAt",
+      "icon",
+      "id",
+      "isHome",
+      "parentId",
+      "position",
+      "revision",
+      "spaceId",
+      "title",
+      "trashedAt",
+      "updatedAt",
+      "updatedBy",
+      "updatedBy.id",
+      "updatedBy.name"
+    ],
+    "tokenScope": "files:write"
+  },
+  "PUT /api/v1/public/links/{token}/upload": {
+    "params": ["folder", "name!", "token!"],
+    "body": [],
+    "response": ["name", "size"],
+    "tokenScope": null
+  },
+  "PUT /api/v1/realtime/{connectionId}/presence": {
+    "params": ["connectionId!"],
+    "body": ["idle", "topic!"],
+    "response": [],
+    "tokenScope": "any"
+  },
+  "PUT /api/v1/realtime/{connectionId}/topics": {
+    "params": ["connectionId!"],
+    "body": ["topics!"],
+    "response": ["accepted", "denied"],
+    "tokenScope": "any"
+  },
+  "PUT /api/v1/spaces/{spaceId}/members": {
+    "params": ["spaceId!"],
+    "body": ["principalId!", "principalType!", "role!"],
+    "response": [],
+    "tokenScope": "sharing"
+  },
+  "PUT /api/v1/status": {
+    "params": [],
+    "body": ["availability!", "clearAt", "message"],
+    "response": [
+      "availability",
+      "availability=auto",
+      "availability=away",
+      "availability=dnd",
+      "availability=invisible",
+      "clearAt",
+      "message",
+      "shown",
+      "shown=away",
+      "shown=dnd",
+      "shown=offline",
+      "shown=online"
+    ],
+    "tokenScope": "any"
+  },
+  "PUT /api/v1/uploads/{id}/parts/{part}": {
+    "params": ["id!", "part!"],
+    "body": [],
+    "response": [],
+    "tokenScope": "files:write"
+  },
+  "PUT /api/v1/webhooks/{id}": {
+    "params": ["id!"],
+    "body": ["allowPrivate", "enabled", "events", "folderId", "name!", "url!"],
+    "response": [
+      "allowPrivate",
+      "consecutiveFailures",
+      "createdAt",
+      "disabledReason",
+      "enabled",
+      "events",
+      "folderId",
+      "id",
+      "lastDeliveryAt",
+      "name",
+      "url"
+    ],
+    "tokenScope": "webhooks"
+  }
+}

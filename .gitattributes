@@ -1,0 +1,4 @@
+# Not needed on a server: kept out of release tarballs (deploy/release.sh).
+apps/ios export-ignore
+examples export-ignore
+apps/windows/HANDOFF.md export-ignore

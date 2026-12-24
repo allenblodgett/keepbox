@@ -1,0 +1,2 @@
+ALTER TABLE "identity"."users" ADD COLUMN "must_change_password" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "identity"."users" ADD COLUMN "last_sign_in_at" timestamp with time zone;

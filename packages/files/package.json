@@ -1,0 +1,30 @@
+{
+  "name": "@keepbox/files",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@keepbox/authz": "workspace:*",
+    "@keepbox/db": "workspace:*",
+    "@keepbox/queue": "workspace:*",
+    "@keepbox/storage": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "^3.3.1",
+    "vitest": "5.1.1"
+  }
+}

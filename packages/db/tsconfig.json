@@ -1,0 +1,4 @@
+{
+  "extends": "@keepbox/tsconfig/base.json",
+  "include": ["src", "test", "bench", "drizzle.config.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,187 @@
+{
+  "realm": "cloud",
+  "displayName": "Keepbox test IdP",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "groups": [
+    {
+      "name": "cloud-admins"
+    },
+    {
+      "name": "Design"
+    },
+    {
+      "name": "Engineering"
+    }
+  ],
+  "users": [
+    {
+      "username": "sam",
+      "email": "sam@sso.test",
+      "firstName": "Sam",
+      "lastName": "Single",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-test-password",
+          "temporary": false
+        }
+      ],
+      "groups": ["/Design"]
+    },
+    {
+      "username": "ada",
+      "email": "ada@sso.test",
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-test-password",
+          "temporary": false
+        }
+      ],
+      "groups": ["/cloud-admins", "/Engineering"]
+    },
+    {
+      "username": "una",
+      "email": "una@sso.test",
+      "firstName": "Una",
+      "lastName": "Unverified",
+      "emailVerified": false,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-test-password",
+          "temporary": false
+        }
+      ],
+      "groups": []
+    },
+    {
+      "username": "lee",
+      "email": "lee@elsewhere.test",
+      "firstName": "Lee",
+      "lastName": "Outside",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-test-password",
+          "temporary": false
+        }
+      ],
+      "groups": []
+    },
+    {
+      "username": "kim",
+      "email": "kim@sso.test",
+      "firstName": "Kim",
+      "lastName": "Linker",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-test-password",
+          "temporary": false
+        }
+      ],
+      "groups": ["/Design"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "cloud",
+      "name": "Keepbox",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-only-cloud-client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*", "http://cloud.test/*"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*##http://cloud.test/*",
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "full.path": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "claim.name": "groups"
+          }
+        }
+      ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "corp-saml",
+      "displayName": "Corp SAML",
+      "providerId": "saml",
+      "enabled": true,
+      "trustEmail": true,
+      "firstBrokerLoginFlowAlias": "first broker login",
+      "config": {
+        "singleSignOnServiceUrl": "http://localhost:8080/realms/corp-saml/protocol/saml",
+        "metadataDescriptorUrl": "http://localhost:8080/realms/corp-saml/protocol/saml/descriptor",
+        "useMetadataDescriptorUrl": "true",
+        "nameIDPolicyFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+        "principalType": "SUBJECT",
+        "postBindingResponse": "true",
+        "postBindingAuthnRequest": "true",
+        "validateSignature": "true",
+        "wantAssertionsSigned": "true",
+        "syncMode": "FORCE"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "email",
+      "identityProviderAlias": "corp-saml",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "attribute.name": "email",
+        "user.attribute": "email"
+      }
+    },
+    {
+      "name": "firstName",
+      "identityProviderAlias": "corp-saml",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "attribute.name": "firstName",
+        "user.attribute": "firstName"
+      }
+    },
+    {
+      "name": "lastName",
+      "identityProviderAlias": "corp-saml",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "attribute.name": "lastName",
+        "user.attribute": "lastName"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "files"."versions" ADD COLUMN "file_modified_at" timestamp with time zone;

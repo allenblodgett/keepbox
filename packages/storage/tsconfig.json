@@ -1,0 +1,4 @@
+{
+  "extends": "@keepbox/tsconfig/base.json",
+  "include": ["src", "vitest.config.ts"]
+}

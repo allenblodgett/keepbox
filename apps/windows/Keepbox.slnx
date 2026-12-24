@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Keepbox.CloudFiles/Keepbox.CloudFiles.csproj" />
+    <Project Path="src/Keepbox.Core/Keepbox.Core.csproj" />
+    <Project Path="src/Keepbox.Sync/Keepbox.Sync.csproj" />
+    <Project Path="src/Keepbox.Windows/Keepbox.Windows.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Keepbox.CloudFiles.Tests/Keepbox.CloudFiles.Tests.csproj" />
+    <Project Path="tests/Keepbox.Core.Tests/Keepbox.Core.Tests.csproj" />
+    <Project Path="tests/Keepbox.Sync.Tests/Keepbox.Sync.Tests.csproj" />
+  </Folder>
+</Solution>

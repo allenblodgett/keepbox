@@ -1,0 +1,1 @@
+ALTER TABLE "files"."upload_sessions" ADD COLUMN "result_asset_id" uuid;

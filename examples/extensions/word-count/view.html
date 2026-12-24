@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Word count</title>
+<link rel="stylesheet" href="style.css" />
+<script src="sdk-v1.js"></script>
+<main id="out">Loading…</main>
+<script type="module">
+  import { count, readText, show, esc } from './common.js';
+  // "Open with Word count": the file, with its numbers.
+  const ctx = await cloud.ready();
+  try {
+    const text = await readText(ctx.items[0].id);
+    const c = count(text);
+    show(
+      `<div class="stats"><div><strong>${c.words}</strong>words</div><div><strong>${c.lines}</strong>lines</div><div><strong>${c.characters}</strong>characters</div></div><pre>${esc(text.slice(0, 20000))}</pre>`,
+    );
+  } catch (err) {
+    show(esc(err.message));
+  }
+</script>

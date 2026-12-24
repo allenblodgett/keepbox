@@ -1,0 +1,55 @@
+# Development/test directory for CLOUD-16 (test data only: public passwords).
+dn: dc=cloud,dc=test
+objectClass: dcObject
+objectClass: organization
+dc: cloud
+o: Keepbox test directory
+
+dn: ou=people,dc=cloud,dc=test
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=cloud,dc=test
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=reader,ou=people,dc=cloud,dc=test
+objectClass: inetOrgPerson
+uid: reader
+cn: Keepbox directory reader
+sn: Reader
+userPassword: reader-test-password
+
+dn: uid=dana,ou=people,dc=cloud,dc=test
+objectClass: inetOrgPerson
+uid: dana
+cn: Dana Directory
+sn: Directory
+givenName: Dana
+mail: dana@ldap.test
+userPassword: ldap-test-password
+
+dn: uid=eli,ou=people,dc=cloud,dc=test
+objectClass: inetOrgPerson
+uid: eli
+cn: Eli Engineer
+sn: Engineer
+givenName: Eli
+mail: eli@ldap.test
+userPassword: ldap-test-password
+
+dn: cn=backend,ou=groups,dc=cloud,dc=test
+objectClass: groupOfNames
+cn: backend
+member: uid=eli,ou=people,dc=cloud,dc=test
+
+dn: cn=engineering,ou=groups,dc=cloud,dc=test
+objectClass: groupOfNames
+cn: engineering
+member: uid=dana,ou=people,dc=cloud,dc=test
+member: cn=backend,ou=groups,dc=cloud,dc=test
+
+dn: cn=cloud-admins,ou=groups,dc=cloud,dc=test
+objectClass: groupOfNames
+cn: cloud-admins
+member: uid=dana,ou=people,dc=cloud,dc=test

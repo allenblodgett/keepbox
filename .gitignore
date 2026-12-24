@@ -1,0 +1,21 @@
+node_modules/
+.turbo/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+data/
+next-env.d.ts
+apps/web/e2e/.e2e-user.json
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/e2e/.e2e-state.json
+apps/web/e2e/.e2e-admin-state.json
+
+# Face models (pnpm models:fetch)
+/models/
+examples/extensions/*/sdk-v1.js

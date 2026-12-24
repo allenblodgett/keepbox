@@ -1,0 +1,60 @@
+# Keepbox's front door in Docker Compose. Everything on one address: the API's
+# paths, the office server's paths, and the web app. Settings come from .env:
+#   KEEPBOX_SITE      ":80" for plain HTTP, or a domain (Caddy gets a certificate)
+#   TRUSTED_PROXIES  "private_ranges" when another reverse proxy sits in front
+{
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
+{$KEEPBOX_SITE::80} {
+	# Text only: photos, videos and thumbnails are already compressed.
+	encode {
+		zstd
+		gzip
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type application/xml*
+			header Content-Type image/svg+xml*
+		}
+	}
+
+	# Security headers for everything this address serves. "?" sets a header only
+	# when the app didn't: the web app sends its own (with a stricter Referrer-Policy
+	# on share links and a report-only CSP), the API sets its own on file content.
+	# One directive each: "?" fields in one block apply only if all are missing.
+	header ?X-Content-Type-Options nosniff
+	header ?Referrer-Policy strict-origin-when-cross-origin
+	header ?X-Frame-Options SAMEORIGIN
+	header -X-Powered-By
+	# HSTS only when this Caddy terminates HTTPS itself; a proxy in front sets its own.
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=31536000"
+
+	# The office server's admin console and its websocket stay off the public
+	# address (use `docker compose exec` or an SSH tunnel to reach port 9980).
+	@officeAdmin path_regexp ^/((cool|lool)/(adminws|getMetrics)|(browser|loleaflet)/[^/]+/admin(/|$))
+	handle @officeAdmin {
+		respond 404
+	}
+
+	@api path /api/* /.well-known/* /mcp /mcp/*
+	handle @api {
+		# Uploads are streamed and can be any size; live updates use server-sent events.
+		reverse_proxy api:4000 {
+			flush_interval -1
+		}
+	}
+
+	@office path /browser/* /hosting/* /cool/* /lool/*
+	handle @office {
+		reverse_proxy office:9980
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

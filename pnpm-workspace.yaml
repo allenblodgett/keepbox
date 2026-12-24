@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  # Optional native accelerator for msgpackr; the pure-JS fallback is fine.
+  msgpackr-extract: false
+  # Its postinstall only downloads optional CUDA binaries; the CPU runtime ships in the package.
+  # Unlisted, pnpm stops a fresh install with ERR_PNPM_IGNORED_BUILDS.
+  onnxruntime-node: false
+minimumReleaseAgeExclude:
+  - turbo@2.11.13
+  - bullmq@6.7.8
+  - '@aws-sdk/client-s3@3.1172.0'
+  - '@aws-sdk/lib-storage@3.1172.0'
+  - '@aws-sdk/middleware-sdk-s3@3.972.90'
+  - lucide-react@1.76.0
+# Security libraries for OIDC sign-in (CLOUD-15), pinned to releases at least two weeks old.
+overrides:
+  jose: 6.2.15
+  oauth4webapi: 3.8.8

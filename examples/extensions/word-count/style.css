@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  padding: 16px;
+}
+[data-cloud-theme='dark'] body {
+  background: #111827;
+  color: #f3f4f6;
+}
+.stats {
+  display: flex;
+  gap: 24px;
+  margin: 8px 0 16px;
+}
+.stats div {
+  display: grid;
+}
+.stats strong {
+  font-size: 1.6rem;
+}
+pre {
+  white-space: pre-wrap;
+  border-top: 1px solid #8884;
+  padding-top: 12px;
+}
+button {
+  font: inherit;
+  padding: 6px 14px;
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "@keepbox/tsconfig/nextjs.json",
+  "include": [
+    "vitest.config.ts",
+    ".next/types/**/*.ts",
+    "e2e",
+    "next-env.d.ts",
+    "next.config.ts",
+    "playwright.config.ts",
+    "src"
+  ],
+  "exclude": ["node_modules"]
+}

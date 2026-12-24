@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<account-authenticator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accountType="com.allenjblodgett.keepbox"
+    android:icon="@drawable/keepbox_account"
+    android:smallIcon="@drawable/keepbox_account"
+    android:label="@string/keepbox_account_label" />

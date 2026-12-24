@@ -1,0 +1,14 @@
+{
+  "name": "Keepbox",
+  "dockerComposeFile": ["../docker-compose.dev.yml", "docker-compose.devcontainer.yml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [3000, 4000],
+  "postCreateCommand": "corepack enable && pnpm install && cp -n .env.example .env && sed -i 's/localhost:5432/postgres:5432/; s/localhost:6379/valkey:6379/' .env && pnpm db:migrate",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "vitest.explorer"]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "media"."library_settings" ADD COLUMN "regrouped_at" timestamp with time zone;

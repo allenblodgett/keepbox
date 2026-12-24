@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+packages/db/migrations/meta/
+.next/
+dist/
+next-env.d.ts
+LICENSE
+apps/ios/**/.build/
+apps/ios/build/

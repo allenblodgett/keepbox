@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "id": "org.cloud.examples.wordcount",
+  "name": "Word count",
+  "version": "1.0.0",
+  "description": "Counts words, lines and characters in text files. An example of every extension point.",
+  "publisher": { "name": "Keepbox examples" },
+  "scopes": ["files:read"],
+  "contributes": {
+    "fileHandlers": [
+      {
+        "id": "view",
+        "title": "Word count",
+        "extensions": ["txt", "md", "markdown", "csv"],
+        "url": "view.html"
+      }
+    ],
+    "itemActions": [
+      {
+        "id": "count",
+        "title": "Count words",
+        "appliesTo": "files",
+        "multiple": true,
+        "url": "action.html"
+      }
+    ],
+    "sidebarPanels": [{ "id": "stats", "title": "Stats", "appliesTo": "both", "url": "panel.html" }]
+  }
+}

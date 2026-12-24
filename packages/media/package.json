@@ -1,0 +1,31 @@
+{
+  "name": "@keepbox/media",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@keepbox/authz": "workspace:*",
+    "@keepbox/db": "workspace:*",
+    "@keepbox/files": "workspace:*",
+    "@keepbox/queue": "workspace:*",
+    "@keepbox/storage": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "exiftool-vendored": "^39.4.0",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*",
+    "vitest": "5.1.1"
+  }
+}

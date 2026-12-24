@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Count words</title>
+<link rel="stylesheet" href="style.css" />
+<script src="sdk-v1.js"></script>
+<main id="out">Counting…</main>
+<p><button id="done" type="button">Done</button></p>
+<script type="module">
+  import { count, readText, show, esc } from './common.js';
+  // A menu action on one or more files: totals, then close.
+  const ctx = await cloud.ready();
+  let total = 0;
+  const rows = [];
+  for (const item of ctx.items) {
+    try {
+      const words = count(await readText(item.id)).words;
+      total += words;
+      rows.push(`<li>${esc(item.name)}: ${words}</li>`);
+    } catch {
+      rows.push(`<li>${esc(item.name)}: can’t read</li>`);
+    }
+  }
+  show(
+    `<p><strong>${total}</strong> words in ${ctx.items.length} file(s)</p><ul>${rows.join('')}</ul>`,
+  );
+  document.getElementById('done').onclick = async () => {
+    await cloud.toast(`${total} words`);
+    await cloud.close();
+  };
+</script>

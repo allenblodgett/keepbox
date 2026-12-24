@@ -1,0 +1,25 @@
+{
+  "name": "@keepbox/notifications",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@keepbox/db": "workspace:*",
+    "@keepbox/files": "workspace:*",
+    "@keepbox/logger": "workspace:*",
+    "@keepbox/mail": "workspace:*",
+    "@keepbox/queue": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*"
+  }
+}

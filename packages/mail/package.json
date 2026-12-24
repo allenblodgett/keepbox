@@ -1,0 +1,26 @@
+{
+  "name": "@keepbox/mail",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@keepbox/db": "workspace:*",
+    "@keepbox/logger": "workspace:*",
+    "@keepbox/storage": "workspace:*",
+    "nodemailer": "10.4.1"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*",
+    "@types/nodemailer": "^8.0.2",
+    "vitest": "5.1.1"
+  }
+}

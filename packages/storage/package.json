@@ -1,0 +1,23 @@
+{
+  "name": "@keepbox/storage",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1172.0",
+    "@aws-sdk/lib-storage": "3.1172.0"
+  },
+  "devDependencies": {
+    "@keepbox/tsconfig": "workspace:*",
+    "vitest": "5.1.1"
+  }
+}

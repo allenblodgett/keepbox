@@ -1,0 +1,1 @@
+ALTER TABLE "admin"."office" ADD COLUMN "new_format" text DEFAULT 'ooxml' NOT NULL;

@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Stats</title>
+<link rel="stylesheet" href="style.css" />
+<script src="sdk-v1.js"></script>
+<main id="out">Loading…</main>
+<script type="module">
+  import { count, readText, show, esc } from './common.js';
+  // A sidebar tab: numbers for a text file, or what a folder holds.
+  const ctx = await cloud.ready();
+  const item = ctx.items[0];
+  try {
+    if (item.kind === 'folder') {
+      const res = await cloud.api(`/files?spaceId=${item.spaceId}&parentId=${item.id}`);
+      const list = await res.json();
+      const files = list.filter((n) => n.kind === 'file');
+      show(
+        `<div class="stats"><div><strong>${files.length}</strong>files</div><div><strong>${list.length - files.length}</strong>folders</div></div>`,
+      );
+    } else if (/\.(txt|md|markdown|csv)$/i.test(item.name)) {
+      const c = count(await readText(item.id));
+      show(
+        `<div class="stats"><div><strong>${c.words}</strong>words</div><div><strong>${c.lines}</strong>lines</div><div><strong>${c.characters}</strong>characters</div></div>`,
+      );
+    } else {
+      show('Not a text file.');
+    }
+  } catch (err) {
+    show(esc(err.message));
+  }
+</script>

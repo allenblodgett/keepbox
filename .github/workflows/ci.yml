@@ -1,0 +1,53 @@
+name: CI
+
+# Manual only for now: testing happens locally (`pnpm check`). Restore the push /
+# pull_request triggers when hosted CI is wanted.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://cloud:cloud@localhost:5432/cloud
+      PGPASSWORD: postgres
+      # TODO before enabling hosted CI: add a Garage service (dxflrs/garage) and
+      # run the S3 storage contract tests too. Until then they are skipped here, explicitly.
+      KEEPBOX_SKIP_S3_TESTS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Create the non-superuser application role
+        run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docker/postgres-init.sql
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm db:migrate
+      - name: Schema matches committed migrations
+        run: |
+          pnpm db:generate
+          git diff --exit-code -- packages/db/migrations
+          test -z "$(git status --porcelain -- packages/db/migrations)"
