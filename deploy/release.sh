@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-[[ -z $(git status --porcelain) ]] || {
+[[ -z $(git status --porcelain --untracked-files=no) ]] || {
   echo "Commit or stash your changes first: a release is made from HEAD." >&2
   exit 1
 }
